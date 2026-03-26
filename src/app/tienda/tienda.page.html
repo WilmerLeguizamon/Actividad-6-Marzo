@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tienda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Productos</h2>
+
+  <ion-list>
+    <ion-item *ngFor="let p of productos">
+      {{p.nombre}} - ${{p.precio}}
+      <ion-button slot="end" (click)="agregar(p)" color="primary">
+        Agregar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <h2>Carrito</h2>
+
+  <ion-list>
+    <ion-item *ngFor="let c of carrito; let i = index">
+      {{c.nombre}} - ${{c.precio}}
+      <ion-button slot="end" (click)="eliminar(i)" color="danger" fill="clear">
+        Eliminar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <h3>Total: ${{ total }}</h3>
+</ion-content>
